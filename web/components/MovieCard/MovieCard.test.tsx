@@ -23,4 +23,24 @@ describe("MovieCard", () => {
     expect(screen.getByText("★ 8.1")).toBeInTheDocument();
     expect(screen.getByText("2024")).toBeInTheDocument();
   });
+
+  it("links to the detail page, named by the title alone", () => {
+    render(
+      <MovieCard
+        movie={{
+          id: 42,
+          title: "A Trending Movie",
+          overview: null,
+          posterPath: null,
+          backdropPath: null,
+          voteAverage: 8.1,
+          releaseDate: null,
+        }}
+      />,
+    );
+
+    expect(
+      screen.getByRole("link", { name: "A Trending Movie" }),
+    ).toHaveAttribute("href", "/movies/42");
+  });
 });
