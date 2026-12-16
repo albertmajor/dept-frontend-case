@@ -13,11 +13,21 @@
   --color-brand-400: #60a5fa;
   --color-brand-500: #3b82f6;
   --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
 
   --color-accent-400: #fbbf24;
 
-  --font-sans:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* The design uses Inter's own line height, not Tailwind's per-size ones. */
+  --text-xs--line-height: normal;
+  --text-sm--line-height: normal;
+  --text-base--line-height: normal;
+  --text-lg--line-height: normal;
+  --text-xl--line-height: normal;
+  --text-3xl--line-height: normal;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -25,5 +35,146 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    /* Inter's own line height, which the Figma text layers use. */
+    line-height: normal;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-400);
+    outline-offset: 2px;
+  }
+
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+/* Motion, only for people who haven't asked for less of it. Every page looks
+   the same as the design once an animation has finished. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease-glide: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Home grid: the chosen card comes forward. */
+  .movie-card {
+    transition:
+      scale 200ms ease-out,
+      translate 200ms ease-out,
+      box-shadow 200ms ease-out,
+      opacity 300ms ease-out,
+      background-color 200ms ease;
+  }
+
+  .movie-card:has(:focus-visible) {
+    z-index: 10;
+    scale: 1.05;
+    translate: 0 -3px;
+    box-shadow: 0 12px 28px rgb(0 0 0 / 0.55);
+  }
+
+  @media (hover: hover) {
+    .movie-card:hover {
+      z-index: 10;
+      scale: 1.05;
+      translate: 0 -3px;
+      box-shadow: 0 12px 28px rgb(0 0 0 / 0.55);
+    }
+  }
+
+  /* A newly saved card fades in. */
+  @starting-style {
+    .my-list .movie-card {
+      opacity: 0;
+    }
+  }
+
+  /* One soft highlight sweeping across all the placeholders together. */
+  .skeleton {
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  /* Loaded content fades in, top first. Opacity only, so nothing moves. */
+  .fade-in,
+  .stagger > * {
+    animation: fade-in 300ms ease-out backwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .stagger > :nth-child(2) {
+    --delay: 40ms;
+  }
+
+  .stagger > :nth-child(3) {
+    --delay: 80ms;
+  }
+
+  .stagger > :nth-child(4) {
+    --delay: 120ms;
+  }
+
+  .stagger > :nth-child(5) {
+    --delay: 160ms;
+  }
+
+  .stagger > :nth-child(6) {
+    --delay: 200ms;
+  }
+
+  .trailer-dialog[open] {
+    animation: pop-in 350ms var(--ease-glide);
+  }
+
+  .trailer-dialog[open]::backdrop {
+    animation: fade-in 350ms ease;
+  }
+
+  .expandable {
+    interpolate-size: allow-keywords;
+  }
+
+  .expandable::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 300ms var(--ease-glide),
+      content-visibility 300ms ease allow-discrete;
+  }
+
+  .expandable[open]::details-content {
+    height: auto;
+  }
+}
+
+.skeleton {
+  background-color: var(--color-surface);
+  background-image: linear-gradient(
+    100deg,
+    transparent 35%,
+    rgb(255 255 255 / 0.06) 50%,
+    transparent 65%
+  );
+  background-size: 100vw 100%;
+  /* Fixed, so every block shows its slice of the same sweep. */
+  background-attachment: fixed;
+}
+
+@keyframes shimmer {
+  to {
+    background-position-x: 100vw;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+    translate: 0 24px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
   }
 }
