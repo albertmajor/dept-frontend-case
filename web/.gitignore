@@ -10,3 +10,6 @@ coverage/
 .cache/
 *.tsbuildinfo
 next-env.d.ts
+
+lighthouse-reports
+.lighthouseci
