@@ -12,7 +12,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "Movie Search Case",
-  description: "DEPT full-stack hiring case — a TMDB-backed movie search app.",
+  description: "Full-stack hiring case — a TMDB-backed movie search app.",
 };
 
 export default function RootLayout({

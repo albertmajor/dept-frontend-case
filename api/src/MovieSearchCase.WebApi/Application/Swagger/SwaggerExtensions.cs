@@ -13,7 +13,7 @@ public static class SwaggerExtensions
             {
                 Title = "Movie Search Case API",
                 Version = "v1",
-                Description = "TMDB-backed movie search API used for the DEPT full-stack hiring case.",
+                Description = "TMDB-backed movie search API used for a full-stack hiring case.",
             });
             options.EnableAnnotations();
         });

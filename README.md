@@ -1,6 +1,6 @@
-# DEPT movie database: frontend case
+# Movie database: frontend case
 
-A movie detail page added to DEPT's starter app, linked from the home page. All the work is in `web/`.
+A movie detail page added to a company's starter app, linked from the home page. All the work is in `web/`.
 
 ## Run it
 
@@ -96,4 +96,4 @@ Most of the code was written with Claude Code, with me directing it and testing 
 
 ## Also changed
 
-DEPT's CI workflow did not specify a pnpm version, so the web job failed at setup. `web/package.json` now pins it and the workflow reads it from there. I also added the Lighthouse job.
+The company's CI workflow did not specify a pnpm version, so the web job failed at setup. `web/package.json` now pins it and the workflow reads it from there. I also added the Lighthouse job.

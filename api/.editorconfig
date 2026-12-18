@@ -12,7 +12,7 @@ trim_trailing_whitespace = true
 indent_size = 2
 
 [*.cs]
-# Mirrors the conventions used in dept/dtnl-dotnet-standard
+# Mirrors the conventions used in the company's .NET standard
 csharp_style_namespace_declarations = file_scoped:warning
 csharp_prefer_braces = true:warning
 csharp_using_directive_placement = outside_namespace:warning
